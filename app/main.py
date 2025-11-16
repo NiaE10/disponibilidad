@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.v1.users import router as users_router
-from app.core.config import settings
+from app.api.router import api_router
 
 app = FastAPI()
 
@@ -15,5 +14,5 @@ app.add_middleware(
 )
 
 # Rutas
-app.include_router(users_router, prefix="/api/v1")
+app.include_router(api_router)
 

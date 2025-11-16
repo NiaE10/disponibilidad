@@ -1,10 +1,9 @@
-from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    BANK_API_URL: str | None = None
-    SUPABASE_URL: str | None = None
-    SUPABASE_KEY: str | None = None
+    BANK_API_URL: str = ""
+    SUPABASE_URL: str = ""
+    SUPABASE_KEY: str = ""
 
     class Config:
         env_file = ".env"
