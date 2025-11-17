@@ -2,7 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import api_router
 
-app = FastAPI()
+app = FastAPI(
+    title="Nexus API",
+    version="1.0.0"
+)
 
 # CORS
 app.add_middleware(
@@ -16,3 +19,6 @@ app.add_middleware(
 # Rutas
 app.include_router(api_router)
 
+@app.get("/")
+async def root():
+    return {"message": "Welcome to the Nexus API"}
