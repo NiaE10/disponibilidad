@@ -8,13 +8,13 @@ router = APIRouter()
 @router.post("/", response_model=TransactionResponse)
 async def create_transaction(request: TransactionRequest):
     data = {
-        "NumeroTarjetaOrigen": request.cuenta_origen,
-        "NumeroTarjetaDestino": request.cuenta_destino,
+        "NumeroTarjetaOrigen": request.numero_tarjeta_origen,
+        "NumeroTarjetaDestino": request.numero_tarjeta_destino,
         "NombreCliente": request.nombre_cliente,
-        "mesExp": request.mes_exp,
-        "anioExp": request.anio_exp,
-        "cvv": request.cvv,
-        "monto": request.monto,
+        "MesExp": request.mes_exp,
+        "AnioExp": request.anio_exp,
+        "Cvv": request.cvv,
+        "Monto": request.monto,
     }
 
     respuesta_banco = await BankService.send_transaction(data)

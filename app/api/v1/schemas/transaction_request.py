@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 
 class TransactionRequest(BaseModel):
-    cuenta_origen: str
-    cuenta_destino: str
+    numero_tarjeta_origen: str
+    numero_tarjeta_destino: str
     nombre_cliente: str
     mes_exp: int
     anio_exp: int
