@@ -1,16 +1,13 @@
 from pydantic import BaseModel
 
 class TransactionResponse(BaseModel):
-    NombreComercio: str
     CreadaUTC: str
-    idTransaccion: str
+    IdTransaccion: str
     TipoTransaccion: str
     MontoTransaccion: float
-    moneda: str
     MarcaTarjeta: str
     NumeroTarjeta: str
     NumeroAutorizacion: str
-    nombreEstado: str
+    NombreEstado: str
     Firma: str
     Mensaje: str
-    monto: float
